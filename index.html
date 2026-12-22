@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#043227">
+<title>Booking flow concept for the Swapp app · Mohsin Hafeez</title>
+<meta name="description" content="A clickable concept prototype of a clearer booking flow for the Swapp car rental app. Unofficial: not built by or affiliated with Swapp. No real bookings or payments.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Booking flow concept for the Swapp app">
+<meta property="og:description" content="A clickable concept prototype by Mohsin Hafeez. Unofficial: not built by or affiliated with Swapp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23043227'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%230CFF7B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --ink: #111212;
+  --body: #2F3A36;
+  --grey: #5B6061;
+  --line: #E0E4E7;
+  --green: #043227;
+  --mint: #0CFF7B;
+  --text-green: #0A6B4B;
+  --mint-surface: #E3F5EC;
+  --page: #EEF2F0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 2px solid var(--text-green); outline-offset: 2px; }
+
+/* Page: notes on the left, the phone on the right */
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 430px) auto;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 72px;
+  padding: 24px 40px;
+}
+.panel { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-green); }
+h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+.lead { margin: 0; font-size: 16px; line-height: 1.5; color: var(--body); }
+.byline { margin: 0; font-size: 14px; color: var(--grey); }
+.notice { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--mint-surface); color: #173F31; font-size: 13.5px; line-height: 1.45; }
+.actions { display: none; gap: 10px; }
+.btn { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid #CBD2D6; background: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn-primary { flex: 1; background: var(--green); border-color: var(--green); color: var(--mint); }
+.note { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.note-kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
+.note-title { margin: 0; font-size: 17px; font-weight: 600; }
+.note-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.note-tag { align-self: flex-start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: var(--mint-surface); color: var(--text-green); font-size: 12px; font-weight: 600; }
+.jump { display: flex; flex-direction: column; gap: 8px; }
+.jump-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.step { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #CBD2D6; border-radius: 50%; background: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer; }
+.step[aria-current="true"] { background: var(--green); border-color: var(--green); color: var(--mint); }
+.foot { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--grey); }
+
+.stage { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.device { position: relative; flex-shrink: 0; }
+.frame { position: absolute; left: 0; top: 0; width: 410px; height: 864px; padding: 10px; transform-origin: 0 0; border-radius: 46px; background: #111212; box-shadow: 0 30px 60px -24px rgba(4, 50, 39, 0.45); }
+.screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #FFFFFF; }
+.caption { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--grey); }
+.link { min-height: 44px; padding: 0 8px; border: none; background: none; font-size: 12.5px; font-weight: 600; color: var(--text-green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.strip { display: none; }
+
+/* The prototype itself */
+.screen button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.screen button:active { opacity: 0.72; }
+.screen *::-webkit-scrollbar { display: none; }
+@keyframes enter-fwd { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes enter-back { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.enter-fwd { animation: enter-fwd 0.22s ease-out both; }
+.enter-back { animation: enter-back 0.22s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .enter-fwd, .enter-back { animation: none; } }
+
+/* Narrow desktop and tablets: phone first, notes below */
+@media (max-width: 980px) {
+  .page { grid-template-columns: minmax(0, 560px); gap: 32px; padding: 24px; }
+  .stage { order: -1; position: static; }
+}
+
+/* Phones: the prototype fills the screen, the notes open as a sheet */
+@media (max-width: 760px) {
+  html, body { height: 100%; overflow: hidden; background: #FFFFFF; }
+  .app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; }
+  .strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+    width: 100%; min-height: 40px; padding: env(safe-area-inset-top) 14px 0;
+    border: none; background: var(--green); color: #FFFFFF; font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer;
+  }
+  .strip-cta { color: var(--mint); font-weight: 600; }
+  .page { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0; gap: 0; }
+  .stage { order: 0; position: relative; top: auto; align-self: stretch; flex: 1; min-height: 0; display: block; background: #FFFFFF; }
+  .device { position: absolute; top: 0; right: 0; left: 0; bottom: env(safe-area-inset-bottom, 0px); overflow: hidden; }
+  .frame { padding: 0; border-radius: 0; background: #FFFFFF; box-shadow: none; }
+  .screen { border-radius: 0; }
+  .caption { display: none; }
+  .panel {
+    display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; overflow-y: auto;
+    padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+    background: var(--page);
+  }
+  .about-open .panel { display: flex; }
+  .actions { display: flex; }
+  .steps { display: grid; grid-template-columns: repeat(4, 44px); gap: 8px; }
+  h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <button class="strip" id="strip" type="button" aria-controls="panel" aria-expanded="false">
+    <span>Concept prototype · not affiliated with Swapp</span>
+    <span class="strip-cta">About</span>
+  </button>
+  <div class="page">
+    <aside class="panel" id="panel" aria-label="About this prototype">
+      <p class="eyebrow">Concept prototype</p>
+      <h1>A clearer booking flow for the Swapp app</h1>
+      <p class="lead">One price from the first card to payment, a checkout that opens on a valid slot, and three ideas for growth: pay by bank, a referral ladder and AI search.</p>
+      <p class="byline">By Mohsin Hafeez, Product Manager</p>
+      <p class="notice"><b>Unofficial concept.</b> Not built by or affiliated with Swapp. Nothing here takes a booking or a payment.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="open" type="button">Open the prototype</button>
+        <button class="btn" id="restart-sheet" type="button">Restart</button>
+      </div>
+      <section class="note" aria-live="polite">
+        <p class="note-kicker">On this screen</p>
+        <h2 class="note-title" id="note-title"></h2>
+        <p class="note-text" id="note-text"></p>
+        <span class="note-tag" id="note-tag"></span>
+      </section>
+      <div class="jump">
+        <p class="jump-label" id="jump-label">Jump to a screen</p>
+        <nav class="steps" id="steps" aria-labelledby="jump-label"></nav>
+      </div>
+      <p class="foot">Cars, prices and terms are as shown in the Swapp iOS app, version 1.0.24, on 21 Dec 2026. Fix and recommendation numbers refer to the audit this prototype accompanies. One car is wired through the flow, and a few buttons are placeholders.</p>
+    </aside>
+    <main class="stage">
+      <div class="device" id="device"><div class="frame" id="frame"><div class="screen" id="phone"></div></div></div>
+      <p class="caption">Tap through the prototype. Nothing here takes a booking or a payment. <button class="link" id="restart" type="button">Restart</button></p>
+    </main>
+  </div>
+</div>
+
+<template id="proto">
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; color: #111212; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.35">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 12px; border-bottom: 1px solid #E0E4E7">
+<button aria-label="Location: Dubai" style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: none; background: none; font: inherit; font-weight: 600; color: #111212; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+Dubai
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6061" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<button aria-label="Menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column">
+<button onClick="{{ goAsk }}" style="margin: 12px 16px 0; min-height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border: 1px solid #CBD2D6; border-radius: 14px; background: #F5F6F7; font: inherit; color: #111212; text-align: left; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Find my car</span><span style="font-size: 12.5px; color: #5B6061">Describe your trip in your own words</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6061" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+
+<button onClick="{{ openReferHome }}" style="margin: 12px 16px 0; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; border: none; border-radius: 14px; background: #043227; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0CFF7B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"></path><path d="M12 7c-1.5-3.6-6-3-5 0M12 7c1.5-3.6 6-3 5 0"></path></svg>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Give AED&nbsp;250, get up to AED&nbsp;500</span><span style="font-size: 12.5px; color: #CFE3DA">Invite a friend. Credit starts when their car is delivered.</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CFE3DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+
+<div style="margin: 18px 16px 0; flex-shrink: 0; display: flex; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-size: 17px; font-weight: 600">Monthly rentals in Dubai</h1>
+<span style="font-size: 12.5px; color: #5B6061">{{ countLabel }}</span>
+</div>
+
+<div style="margin: 10px 0 0; padding: 0 16px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none">
+<span style="font-size: 12.5px; color: #5B6061; width: 34px; flex-shrink: 0">Sort</span>
+<sc-for list="{{ sorts }}" as="c" hint-placeholder-count="3">
+<button onClick="{{ c.pick }}" style="height: 44px; flex-shrink: 0; padding: 0 14px; border-radius: 22px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer">{{ c.label }}</button>
+</sc-for>
+</div>
+<div style="margin: 8px 0 0; padding: 0 16px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none">
+<span style="font-size: 12.5px; color: #5B6061; width: 34px; flex-shrink: 0">Price</span>
+<sc-for list="{{ ranges }}" as="c" hint-placeholder-count="3">
+<button onClick="{{ c.pick }}" style="height: 44px; flex-shrink: 0; padding: 0 14px; border-radius: 22px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer">{{ c.label }}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 24px">
+<button onClick="{{ goCar }}" style="order: {{ o1 }}; display: {{ d1 }}; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #E0E4E7; border-radius: 14px; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<img src="assets/car-attrage.jpg" alt="Silver Mitsubishi Attrage sedan" style="width: 124px; height: 70px; object-fit: contain; flex-shrink: 0">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: #FADADF; color: #8E1022; font-size: 12px; font-weight: 500">AED&nbsp;150 off month one</span>
+<span style="font-size: 14.5px; font-weight: 600; margin-top: 2px">Mitsubishi Attrage 2025</span>
+<span style="font-size: 12.5px; color: #5B6061">GLX High Line · 1.2L</span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-size: 18px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,449</span><span style="font-size: 12.5px; color: #5B6061">first month</span></span>
+<span style="font-size: 12.5px">then AED&nbsp;1,599 every 30 days</span>
+</span>
+</button>
+
+<div style="order: {{ o2 }}; display: {{ d2 }}; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E0E4E7; border-radius: 14px">
+<img src="assets/car-pegas.jpg" alt="Silver Kia Pegas sedan" style="width: 124px; height: 70px; object-fit: contain; flex-shrink: 0">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: #FADADF; color: #8E1022; font-size: 12px; font-weight: 500">AED&nbsp;100 off month one</span>
+<span style="font-size: 14.5px; font-weight: 600; margin-top: 2px">Kia Pegas 2022</span>
+<span style="font-size: 12.5px; color: #5B6061">LX · 1.4L</span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-size: 18px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,575</span><span style="font-size: 12.5px; color: #5B6061">first month</span></span>
+<span style="font-size: 12.5px">then AED&nbsp;1,675 every 30 days</span>
+</div>
+</div>
+
+<div style="order: {{ o3 }}; display: {{ d3 }}; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E0E4E7; border-radius: 14px">
+<img src="assets/car-ciaz.jpg" alt="Dark grey Suzuki Ciaz sedan" style="width: 124px; height: 70px; object-fit: contain; flex-shrink: 0">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: #FADADF; color: #8E1022; font-size: 12px; font-weight: 500">AED&nbsp;100 off month one</span>
+<span style="font-size: 14.5px; font-weight: 600; margin-top: 2px">Suzuki Ciaz 2024</span>
+<span style="font-size: 12.5px; color: #5B6061">GL · 1.5L</span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-size: 18px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,599</span><span style="font-size: 12.5px; color: #5B6061">first month</span></span>
+<span style="font-size: 12.5px">then AED&nbsp;1,699 every 30 days</span>
+</div>
+</div>
+
+<div style="order: {{ o4 }}; display: {{ d4 }}; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E0E4E7; border-radius: 14px">
+<img src="assets/car-sunny.jpg" alt="White Nissan Sunny sedan" style="width: 124px; height: 70px; object-fit: contain; flex-shrink: 0">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: #FADADF; color: #8E1022; font-size: 12px; font-weight: 500">AED&nbsp;100 off month one</span>
+<span style="font-size: 14.5px; font-weight: 600; margin-top: 2px">Nissan Sunny 2023</span>
+<span style="font-size: 12.5px; color: #5B6061">Basic · 1.5L</span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-size: 18px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,675</span><span style="font-size: 12.5px; color: #5B6061">first month</span></span>
+<span style="font-size: 12.5px">then AED&nbsp;1,775 every 30 days</span>
+</div>
+</div>
+
+<div style="order: {{ o5 }}; display: {{ d5 }}; align-items: center; gap: 12px; padding: 12px; border: 1px solid #E0E4E7; border-radius: 14px">
+<img src="assets/car-yaris.jpg" alt="Silver Toyota Yaris sedan" style="width: 124px; height: 70px; object-fit: contain; flex-shrink: 0">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: #FADADF; color: #8E1022; font-size: 12px; font-weight: 500">AED&nbsp;100 off month one</span>
+<span style="font-size: 14.5px; font-weight: 600; margin-top: 2px">Toyota Yaris 2024</span>
+<span style="font-size: 12.5px; color: #5B6061">E · 1.5L</span>
+<span style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-size: 18px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,699</span><span style="font-size: 12.5px; color: #5B6061">first month</span></span>
+<span style="font-size: 12.5px">then AED&nbsp;1,799 every 30 days</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAsk }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #E0E4E7">
+<button onClick="{{ goHome }}" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1; font-size: 16px; font-weight: 600">Find my car</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<sc-if value="{{ notAsked }}" hint-placeholder-val="{{ true }}">
+<div style="margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 0 8px">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #E3F5EC; display: flex; align-items: center; justify-content: center">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>
+</div>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">Describe your trip</h1>
+<p style="margin: 0; font-size: 14.5px; color: #5B6061">Get a car that fits, with the full price up front.</p>
+<button onClick="{{ ask }}" style="margin-top: 8px; width: 100%; padding: 14px 16px; border: 1px solid #CBD2D6; border-radius: 14px; background: #FFFFFF; font: inherit; color: #111212; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 600; color: #0A6B4B">Try this example</span>
+<span style="font-size: 15px">A small sedan for a month in Dubai, delivered today.</span>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{ asked }}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 290px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #043227; color: #FFFFFF; font-size: 14.5px">A small sedan for a month in Dubai, delivered today.</div>
+<div style="align-self: flex-start; max-width: 300px; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #F0F0F2; font-size: 14.5px">The Mitsubishi Attrage 2025 fits. Here is the full price:</div>
+<div style="border: 1px solid #9FD9BD; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="assets/car-attrage.jpg" alt="Silver Mitsubishi Attrage sedan" style="width: 96px; height: 54px; object-fit: contain; flex-shrink: 0">
+<div><div style="font-size: 14.5px; font-weight: 600">Mitsubishi Attrage 2025</div><div style="font-size: 12.5px; color: #5B6061">GLX High Line · Automatic · 5 seats</div></div>
+</div>
+<div style="font-size: 24px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,629 today</div>
+<div style="font-size: 13px; color: #5B6061">AED&nbsp;1,449 first month + AED&nbsp;130 delivery + AED&nbsp;50 service fee</div>
+<div style="font-size: 14.5px; font-weight: 600">Then AED&nbsp;1,599 every 30 days</div>
+<div style="font-size: 13px; color: #5B6061">Next delivery slot today, 16:00 to 18:00<br>Zero deposit · insurance included</div>
+<button onClick="{{ goCar }}" style="margin-top: 6px; height: 48px; border: none; border-radius: 12px; background: #043227; color: #0CFF7B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">View this car</button>
+</div>
+<div style="font-size: 12px; color: #5B6061; text-align: center">Example answer, using the prices in the app on 21 Dec 2026.</div>
+</sc-if>
+</div>
+<div style="flex-shrink: 0; padding: 10px 16px 20px; border-top: 1px solid #E0E4E7">
+<button onClick="{{ ask }}" style="width: 100%; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; border: 1px solid #CBD2D6; border-radius: 24px; background: #FFFFFF; font: inherit; font-size: 14.5px; color: #5B6061; text-align: left; cursor: pointer">
+Ask about cars, prices or documents
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #043227; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0CFF7B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+</span>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCar }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #E0E4E7">
+<button onClick="{{ goHome }}" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1; font-size: 16px; font-weight: 600">Car details</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column">
+<div style="position: relative; height: 180px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<img src="assets/car-attrage.jpg" alt="Silver Mitsubishi Attrage sedan, front three-quarter view" style="width: 304px; height: 171px; object-fit: contain">
+<span style="position: absolute; left: 16px; top: 12px; padding: 3px 9px; border-radius: 6px; background: #FADADF; color: #8E1022; font-size: 12px; font-weight: 500">AED&nbsp;150 off month one</span>
+</div>
+<div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 20px; font-weight: 700">Mitsubishi Attrage 2025</h1>
+<div style="font-size: 13px; color: #5B6061; margin-top: 2px">GLX High Line · Automatic · 5 seats · Sedan · Petrol · 1.2L</div>
+</div>
+<div style="border: 1px solid #E0E4E7; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14.5px">First month</span><span><span style="font-size: 13px; color: #5B6061; text-decoration: line-through; margin-right: 6px">AED&nbsp;1,599</span><span style="font-size: 16px; font-weight: 700; color: #0A6B4B">AED&nbsp;1,449</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14.5px">Then, every 30 days</span><span style="font-size: 14.5px; font-weight: 600">AED&nbsp;1,599</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14.5px">Service fee, one-off</span><span style="font-size: 14.5px; font-weight: 600">AED&nbsp;50</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14.5px">Delivery</span><span style="font-size: 14.5px; font-weight: 600">AED&nbsp;0 pickup · AED&nbsp;130 to your door</span></div>
+<div style="font-size: 12.5px; color: #5B6061; border-top: 1px solid #E0E4E7; padding-top: 9px">Cancel free up to 4 hours before delivery. After that, the first month is non-refundable. Renews every 30 days until you add an end date.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 10px 12px; border-radius: 12px; background: #F5F6F7"><div style="font-size: 13.5px; font-weight: 600">Zero deposit</div><div style="font-size: 12.5px; color: #5B6061">No security hold</div></div>
+<div style="padding: 10px 12px; border-radius: 12px; background: #F5F6F7"><div style="font-size: 13.5px; font-weight: 600">2,500 km a month</div><div style="font-size: 12.5px; color: #5B6061">Included, more from AED&nbsp;99</div></div>
+<div style="padding: 10px 12px; border-radius: 12px; background: #F5F6F7"><div style="font-size: 13.5px; font-weight: 600">Insurance included</div><div style="font-size: 12.5px; color: #5B6061">Basic cover as standard</div></div>
+<div style="padding: 10px 12px; border-radius: 12px; background: #F5F6F7"><div style="font-size: 13.5px; font-weight: 600">Roadside help</div><div style="font-size: 12.5px; color: #5B6061">24/7, anywhere</div></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #E3F5EC">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c.6-1.6 5.4-1.6 6 0M15 10h3M15 14h3"></path></svg>
+<div><div style="font-size: 13.5px; font-weight: 600">Have these ready</div><div style="font-size: 12.5px; color: #2F3A36">Emirates ID and UAE driving licence. Tourists: passport, entry stamp and home licence.</div></div>
+</div>
+</div>
+</div>
+<div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px 20px; border-top: 1px solid #E0E4E7; background: #FFFFFF">
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 700">From AED&nbsp;1,499 today</div><div style="font-size: 12.5px; color: #5B6061">then AED&nbsp;1,599 every 30 days</div></div>
+<button onClick="{{ goCheckout }}" style="height: 52px; padding: 0 24px; border: none; border-radius: 12px; background: #043227; color: #0CFF7B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Continue</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 8px; border-bottom: 1px solid #E0E4E7">
+<button onClick="{{ goCar }}" aria-label="Back to car details" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1; font-size: 16px; font-weight: 600">Delivery</div>
+<div style="font-size: 12.5px; color: #5B6061">Step 1 of 3</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #F5F6F7">
+<img src="assets/car-attrage.jpg" alt="Silver Mitsubishi Attrage sedan" style="width: 80px; height: 45px; object-fit: contain; flex-shrink: 0; border-radius: 6px">
+<div style="flex: 1"><div style="font-size: 14px; font-weight: 600">Mitsubishi Attrage 2025</div><div style="font-size: 12.5px; color: #5B6061">Starts Mon 21 Dec · 30-day renewals</div></div>
+</div>
+
+<div>
+<h1 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">How do you want the car?</h1>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{ pickHomeDel }}" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 14px; border: 2px solid {{ homeBd }}; border-radius: 14px; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #043227; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="width: 10px; height: 10px; border-radius: 50%; background: #043227; display: {{ homeDot }}"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Home delivery and return</span><span style="font-size: 12.5px; color: #5B6061">To your door, at a time you pick</span></span>
+<span style="font-size: 14.5px; font-weight: 600">AED&nbsp;130</span>
+</button>
+<button onClick="{{ pickSelf }}" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 14px; border: 2px solid {{ pickBd }}; border-radius: 14px; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #043227; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="width: 10px; height: 10px; border-radius: 50%; background: #043227; display: {{ pickDot }}"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Self-pickup</span><span style="font-size: 12.5px; color: #5B6061">Collect from the yard in Al Quoz</span></span>
+<span style="font-size: 14.5px; font-weight: 600">AED&nbsp;0</span>
+</button>
+</div>
+</div>
+
+<sc-if value="{{ isDelHome }}" hint-placeholder-val="{{ true }}">
+<div>
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Deliver to</h2>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 8px 8px 14px; border: 1px solid #E0E4E7; border-radius: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">Downtown Dubai</div><div style="font-size: 12.5px; color: #5B6061">Sheikh Mohammed bin Rashid Blvd</div></div>
+<button style="height: 44px; padding: 0 10px; border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: #0A6B4B; cursor: pointer">Change</button>
+</div>
+</div>
+</sc-if>
+
+<div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">{{ slotTitle }}</h2><span style="font-size: 12.5px; color: #5B6061">Today, Mon 21 Dec</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ slots }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" style="height: 48px; border-radius: 12px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+<div style="font-size: 12.5px; color: #5B6061; margin-top: 8px">The earliest open slot is picked for you. 14:00 to 16:00 is full today.</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 8px 8px 14px; border: 1px solid #E0E4E7; border-radius: 14px">
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">Extras</div><div style="font-size: 12.5px; color: #5B6061">Standard insurance · 2,500 km a month · one driver</div></div>
+<button style="height: 44px; padding: 0 10px; border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: #0A6B4B; cursor: pointer">Edit</button>
+</div>
+</div>
+<div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px 20px; border-top: 1px solid #E0E4E7; background: #FFFFFF">
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 700">{{ todayLabel }} today</div><div style="font-size: 12.5px; color: #5B6061">{{ footNote }}</div></div>
+<button onClick="{{ goReview }}" style="height: 52px; padding: 0 24px; border: none; border-radius: 12px; background: #043227; color: #0CFF7B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Review</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 8px; border-bottom: 1px solid #E0E4E7">
+<button onClick="{{ goCheckout }}" aria-label="Back to delivery" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1; font-size: 16px; font-weight: 600">Review</div>
+<div style="font-size: 12.5px; color: #5B6061">Step 2 of 3</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<div style="border: 1px solid #E0E4E7; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 15px; font-weight: 600">You pay today</h1>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px">First month, Mitsubishi Attrage</span><span><span style="font-size: 12.5px; color: #5B6061; text-decoration: line-through; margin-right: 6px">1,599</span><span style="font-size: 14px; font-weight: 600">AED&nbsp;1,449</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px">{{ delName }}</span><span style="font-size: 14px; font-weight: 600">{{ feeLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px">Service fee, one-off</span><span style="font-size: 14px; font-weight: 600">AED&nbsp;50</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid #E0E4E7; padding-top: 10px"><span style="font-size: 14.5px; font-weight: 600">Total today, incl. VAT</span><span style="font-size: 20px; font-weight: 700">{{ todayLabel }}</span></div>
+<div style="padding: 10px 12px; border-radius: 10px; background: #E3F5EC; font-size: 13px; color: #173F31"><b>Then AED&nbsp;1,599 every 30 days.</b> Next payment on 20 Jan 2027.</div>
+</div>
+
+<div style="border: 1px solid #E0E4E7; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Documents you’ll need</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F0F0F2">
+<button onClick="{{ pickResident }}" style="height: 44px; border: none; border-radius: 9px; background: {{ resBg }}; color: #111212; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer">UAE resident</button>
+<button onClick="{{ pickTourist }}" style="height: 44px; border: none; border-radius: 9px; background: {{ tourBg }}; color: #111212; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer">Tourist</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ docs }}" as="d" hint-placeholder-count="2">
+<div style="display: flex; align-items: flex-start; gap: 8px; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+<span>{{ d.label }}</span>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12.5px; color: #5B6061">{{ docsNote }}</div>
+</div>
+
+<div style="border: 1px solid #E0E4E7; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 2px; font-size: 15px; font-weight: 600">Good to know</h2>
+<div style="font-size: 13.5px">{{ cancelLine }}</div>
+<div style="font-size: 13.5px">After that, the first month is non-refundable.</div>
+<div style="font-size: 13.5px">Tolls and fines are charged within 60 days after the rental ends.</div>
+</div>
+</div>
+<div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px 20px; border-top: 1px solid #E0E4E7; background: #FFFFFF">
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 700">{{ todayLabel }} today</div><div style="font-size: 12.5px; color: #5B6061">{{ slotLine }}</div></div>
+<button onClick="{{ goPay }}" style="height: 52px; padding: 0 20px; border: none; border-radius: 12px; background: #043227; color: #0CFF7B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Go to payment</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 8px; border-bottom: 1px solid #E0E4E7">
+<button onClick="{{ goReview }}" aria-label="Back to review" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1; font-size: 16px; font-weight: 600">Payment</div>
+<div style="font-size: 12.5px; color: #5B6061">Step 3 of 3</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 18px; padding: 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 12px; border-radius: 12px; background: #F5F6F7">
+<img src="assets/car-attrage.jpg" alt="Silver Mitsubishi Attrage sedan" style="width: 80px; height: 45px; object-fit: contain; flex-shrink: 0; border-radius: 6px">
+<div style="flex: 1"><div style="font-size: 14px; font-weight: 600">Mitsubishi Attrage 2025</div><div style="font-size: 12.5px; color: #5B6061">{{ slotLine }}</div></div>
+<button onClick="{{ goCheckout }}" style="height: 44px; padding: 0 10px; border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: #0A6B4B; cursor: pointer">Edit</button>
+</div>
+<div>
+<div style="font-size: 13px; color: #5B6061">You pay today</div>
+<h1 style="margin: 2px 0 4px; font-size: 36px; font-weight: 700; letter-spacing: -0.5px">{{ todayLabel }}</h1>
+<div style="font-size: 14px">then AED&nbsp;1,599 every 30 days, from 20 Jan 2027</div>
+</div>
+<div>
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Pay with</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{ pickApple }}" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 14px; border: 2px solid {{ appleBd }}; border-radius: 14px; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7V6a2 2 0 0 1 2-2h10v3"></path><circle cx="16.5" cy="13.5" r="1"></circle></svg>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Apple Pay</span><span style="font-size: 12.5px; color: #5B6061">Fastest on this phone</span></span>
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #043227; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="width: 10px; height: 10px; border-radius: 50%; background: #043227; display: {{ appleDot }}"></span></span>
+</button>
+<button onClick="{{ pickCard }}" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 14px; border: 2px solid {{ cardBd }}; border-radius: 14px; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18"></path></svg>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Card</span><span style="font-size: 12.5px; color: #5B6061">Credit or debit card</span></span>
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #043227; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="width: 10px; height: 10px; border-radius: 50%; background: #043227; display: {{ cardDot }}"></span></span>
+</button>
+<button onClick="{{ pickBank }}" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px 14px; border: 2px solid {{ bankBd }}; border-radius: 14px; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 10l9-6 9 6M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18"></path></svg>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14.5px; font-weight: 600">Pay by bank <span style="margin-left: 4px; padding: 2px 7px; border-radius: 6px; background: #E3F5EC; color: #0A6B4B; font-size: 12px">New</span></span><span style="font-size: 12.5px; color: #5B6061">Approve in your bank app. No card needed.</span></span>
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #043227; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><span style="width: 10px; height: 10px; border-radius: 50%; background: #043227; display: {{ bankDot }}"></span></span>
+</button>
+</div>
+</div>
+<sc-if value="{{ isBank }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 14px; border-radius: 12px; background: #E3F5EC; font-size: 13px; color: #173F31">You approve {{ todayLabel }} in your bank app. Renewals come from the same account, and refunds go back to it.</div>
+</sc-if>
+<div style="font-size: 12.5px; color: #5B6061">We use this method for each 30-day renewal. You can change it any time in My rentals.</div>
+</div>
+<div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid #E0E4E7; background: #FFFFFF">
+<button onClick="{{ goDone }}" style="height: 52px; border: none; border-radius: 12px; background: #043227; color: #0CFF7B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ payCta }}</button>
+<div style="font-size: 12px; color: #5B6061; text-align: center">Prototype: no payment is taken.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 16px; padding: 30px 16px 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="width: 60px; height: 60px; border-radius: 50%; background: #043227; display: flex; align-items: center; justify-content: center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0CFF7B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">Booking confirmed</h1>
+<p style="margin: 0; font-size: 14.5px; color: #5B6061; max-width: 300px">{{ doneLine }}</p>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #F5F6F7">
+<img src="assets/car-attrage.jpg" alt="Silver Mitsubishi Attrage sedan" style="width: 80px; height: 45px; object-fit: contain; flex-shrink: 0; border-radius: 6px">
+<div style="flex: 1"><div style="font-size: 14px; font-weight: 600">{{ doneWhere }}</div><div style="font-size: 12.5px; color: #5B6061">Paid today {{ todayLabel }}. Next payment AED&nbsp;1,599 on 20 Jan 2027.</div></div>
+</div>
+
+<div style="border: 1px solid #E0E4E7; border-radius: 14px; padding: 6px 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0; border-bottom: 1px solid #E0E4E7">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #F0F0F2; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 600; flex-shrink: 0">1</span>
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">Upload your documents</div><div style="font-size: 12.5px; color: #5B6061">{{ docsShort }}</div></div>
+<button style="height: 44px; padding: 0 14px; border: 1px solid #043227; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600; color: #043227; cursor: pointer">Upload</button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #F0F0F2; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 600; flex-shrink: 0">2</span>
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">{{ updTitle }}</div><div style="font-size: 12.5px; color: #5B6061">{{ updSub }}</div></div>
+<sc-if value="{{ notifOff }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ turnOn }}" style="height: 44px; padding: 0 14px; border: none; border-radius: 10px; background: #043227; font: inherit; font-size: 13.5px; font-weight: 600; color: #0CFF7B; cursor: pointer">Turn on</button>
+</sc-if>
+<sc-if value="{{ notifOn }}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 600; color: #0A6B4B">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+On
+</span>
+</sc-if>
+</div>
+</div>
+
+<div style="border-radius: 14px; padding: 16px 16px 4px; background: #043227; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0CFF7B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"></path><path d="M12 7c-1.5-3.6-6-3-5 0M12 7c1.5-3.6 6-3 5 0"></path></svg>
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Give AED&nbsp;250, get up to AED&nbsp;500</h2>
+</div>
+<div style="font-size: 13px; color: #CFE3DA">Your friend gets AED&nbsp;250 off month one. You earn AED&nbsp;100 when their car is delivered, and up to AED&nbsp;400 more as they keep renting.</div>
+<button onClick="{{ share }}" style="margin-top: 4px; height: 46px; border: none; border-radius: 10px; background: #0CFF7B; color: #043227; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer">{{ shareLabel }}</button>
+<button onClick="{{ openReferDone }}" style="height: 44px; border: none; background: none; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">How it works</button>
+</div>
+</div>
+<div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid #E0E4E7; background: #FFFFFF">
+<button onClick="{{ restart }}" style="height: 48px; border: 1px solid #CBD2D6; border-radius: 12px; background: #FFFFFF; color: #111212; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Back to home</button>
+<div style="font-size: 12px; color: #5B6061; text-align: center">Prototype: no booking was made.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRefer }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #E0E4E7">
+<button onClick="{{ refBack }}" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; background: none; color: #111212; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1; font-size: 16px; font-weight: 600">Invite friends</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+<div style="border-radius: 16px; padding: 20px 18px; background: #043227; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0CFF7B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"></path><path d="M12 7c-1.5-3.6-6-3-5 0M12 7c1.5-3.6 6-3 5 0"></path></svg>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -0.3px">Give AED&nbsp;250,<br>get up to AED&nbsp;500</h1>
+<p style="margin: 0; font-size: 13.5px; color: #CFE3DA">Your friend gets AED&nbsp;250 off their first month. Your credit comes off your next renewal and grows as they keep renting.</p>
+</div>
+
+<div>
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600">How your credit adds up</h2>
+<div style="border: 1px solid #E0E4E7; border-radius: 14px; padding: 2px 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 0; border-bottom: 1px solid #E0E4E7">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #E3F5EC; color: #0A6B4B; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 600; flex-shrink: 0">1</span>
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">Their car is delivered</div><div style="font-size: 12.5px; color: #5B6061">Once their first month is paid</div></div>
+<span style="font-size: 15px; font-weight: 700; color: #0A6B4B; white-space: nowrap">AED&nbsp;100</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 0; border-bottom: 1px solid #E0E4E7">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #E3F5EC; color: #0A6B4B; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 600; flex-shrink: 0">2</span>
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">AED&nbsp;3,000 in paid rentals</div><div style="font-size: 12.5px; color: #5B6061">Across their renewals</div></div>
+<span style="font-size: 15px; font-weight: 700; color: #0A6B4B; white-space: nowrap">+ AED&nbsp;150</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 8px 0">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #E3F5EC; color: #0A6B4B; display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 600; flex-shrink: 0">3</span>
+<div style="flex: 1"><div style="font-size: 14.5px; font-weight: 600">AED&nbsp;5,000 in paid rentals</div><div style="font-size: 12.5px; color: #5B6061">Across their renewals</div></div>
+<span style="font-size: 15px; font-weight: 700; color: #0A6B4B; white-space: nowrap">+ AED&nbsp;250</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #E3F5EC; color: #173F31">
+<span style="font-size: 13.5px">Total for each friend</span><span style="font-size: 15px; font-weight: 700">Up to AED&nbsp;500</span>
+</div>
+
+<div style="font-size: 12.5px; color: #5B6061">Credit comes off your next renewal. One invite for each new driver. For your friend, the AED&nbsp;250 replaces other first&#8209;month offers.</div>
+</div>
+<div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid #E0E4E7; background: #FFFFFF">
+<button onClick="{{ share }}" style="height: 52px; border: none; border-radius: 12px; background: #043227; color: #0CFF7B; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ shareLabel }}</button>
+<div style="font-size: 12px; color: #5B6061; text-align: center">Prototype: no invite is sent.</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+
+<script>
+(function () {
+  'use strict';
+
+  var ORDER = ['home', 'ask', 'car', 'checkout', 'review', 'pay', 'done', 'refer'];
+  var NOTES = {
+    home: { title: 'Home', tag: 'Audit fixes 1, 6 and 7',
+      text: 'Every card says what the first month costs and what the rental renews at, so the first price a customer sees is the one that holds through to payment. Sort and price chips narrow the list in one tap, and the banner makes room for a referral offer.' },
+    ask: { title: 'Find my car', tag: 'Recommendation 3 · AI search',
+      text: 'The customer describes the trip in their own words and gets one car with the all-in price: the first payment, the renewal and the next open delivery slot. One example is wired here.' },
+    car: { title: 'Car details', tag: 'Audit fixes 3 and 4',
+      text: 'One price card holds the first month, the renewal, the service fee and both delivery prices, and the footer leads with what is paid today. The documents a renter needs are named before they commit. The service fee is assumed to be charged once.' },
+    checkout: { title: 'Delivery', tag: 'Audit fix 2',
+      text: 'The earliest open slot is already picked and a full slot cannot be chosen, so the step never opens on an error. Delivery stays the default with its price beside free self-pickup; switch and the total follows. Add-ons fold into one Extras row, to be tested against add-on sales.' },
+    review: { title: 'Review', tag: 'Audit fixes 3 and 4',
+      text: 'One total for today, then the renewal price and its date. Documents are listed by renter type, and the terms read in the order they apply: free cancellation up to 4 hours before delivery, then a non-refundable first month.' },
+    pay: { title: 'Payment', tag: 'Audit fix 1 · Recommendation 1',
+      text: 'The amount reads as today\u2019s payment, followed by the 30-day renewal, so it cannot be mistaken for a monthly price. Pay by bank sits beside Apple Pay and card: one approval in the customer\u2019s bank app, renewals from the same account and refunds back to it.' },
+    done: { title: 'Confirmed', tag: 'Audit fix 5 · Recommendation 2',
+      text: 'Notifications are requested after the booking and tied to delivery updates, where the reason is clear. The next step, uploading documents, is spelled out, and the referral offer appears once the customer has booked.' },
+    refer: { title: 'Invite friends', tag: 'Recommendation 2 · Referral',
+      text: 'A referral ladder that pays on completed rentals: credit starts when the friend\u2019s car is delivered and grows as they keep renting, always off the referrer\u2019s next renewal. The amounts are starting values to test.' }
+  };
+
+  // The screens and their logic are the same source as the design file.
+  // DCLogic is the small base class that source expects.
+  function DCLogic(props) { this.props = props; this.state = {}; }
+  DCLogic.prototype.setState = function (patch) { update(this, patch); };
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const screen = s.screen ?? this.props.start ?? 'home';
+    const go = (name) => () => this.setState({ screen: name });
+    const set = (patch) => () => this.setState(patch);
+    const aed = (n) => 'AED\u00A0' + n.toLocaleString('en-US');
+    const ON = { bg: '#043227', fg: '#FFFFFF', bd: '#043227' };
+    const OFF = { bg: '#FFFFFF', fg: '#111212', bd: '#CBD2D6' };
+
+    // Home: sort and price range
+    const sort = s.sort ?? 'rec';
+    const range = s.range ?? 'any';
+    const firsts = [1449, 1575, 1599, 1675, 1699];
+    const shown = firsts.map((p) => range === 'any' || (range === 'low' ? p < 1600 : p >= 1600));
+    const orders = sort === 'desc' ? [5, 4, 3, 2, 1] : [1, 2, 3, 4, 5];
+    const nShown = shown.filter(Boolean).length;
+    const sorts = [['rec', 'Recommended'], ['asc', 'Price: low to high'], ['desc', 'Price: high to low']]
+      .map(([id, label]) => ({ label, pick: set({ sort: id }), ...(sort === id ? ON : OFF) }));
+    const ranges = [['any', 'Any price'], ['low', 'Under AED\u00A01,600'], ['mid', 'AED\u00A01,600 to 1,800']]
+      .map(([id, label]) => ({ label, pick: set({ range: id }), ...(range === id ? ON : OFF) }));
+
+    // Booking choices shared by the later screens
+    const delivery = s.delivery ?? 'home';
+    const fee = delivery === 'home' ? 130 : 0;
+    const today = 1449 + 50 + fee;
+    const slot = s.slot ?? '16:00 to 18:00';
+    const method = s.method ?? 'apple';
+    const renter = s.renter ?? 'resident';
+    const isDelHome = delivery === 'home';
+    const asked = s.asked ?? (this.props.start === 'ask');
+    const SLOTS = ['14:00 to 16:00', '16:00 to 18:00', '17:00 to 19:00', '18:00 to 20:00'];
+    const slots = SLOTS.map((label, i) => i === 0
+      ? { label: label + ' · full', pick: () => {}, bg: '#F0F0F2', fg: '#5B6061', bd: '#E0E4E7' }
+      : { label, pick: set({ slot: label }), ...(slot === label ? ON : OFF) });
+    const docs = (renter === 'resident'
+      ? ['Emirates ID, front and back', 'UAE driving licence, front and back']
+      : ['Passport', 'Entry stamp, boarding pass or ticket', 'Home country driving licence', 'International driving permit, for some nationalities'])
+      .map((label) => ({ label }));
+    const docsNote = renter === 'resident'
+      ? 'On a dependent visa, add your sponsor’s Emirates ID. If your UAE licence is under 6 months old, add your home licence. Upload after you pay; we check before handover.'
+      : 'Upload after you pay; we check before handover.';
+
+    return {
+      isHome: screen === 'home', isAsk: screen === 'ask', isCar: screen === 'car', isCheckout: screen === 'checkout',
+      isReview: screen === 'review', isPay: screen === 'pay', isDone: screen === 'done', isRefer: screen === 'refer',
+      openReferHome: set({ screen: 'refer', refFrom: 'home' }), openReferDone: set({ screen: 'refer', refFrom: 'done' }), refBack: go(s.refFrom ?? 'home'),
+      goHome: go('home'), goAsk: go('ask'), goCar: go('car'), goCheckout: go('checkout'), goReview: go('review'), goPay: go('pay'), goDone: go('done'),
+      sorts, ranges,
+      countLabel: nShown + (nShown === 1 ? ' car' : ' cars') + ' shown',
+      o1: orders[0], o2: orders[1], o3: orders[2], o4: orders[3], o5: orders[4],
+      d1: shown[0] ? 'flex' : 'none', d2: shown[1] ? 'flex' : 'none', d3: shown[2] ? 'flex' : 'none', d4: shown[3] ? 'flex' : 'none', d5: shown[4] ? 'flex' : 'none',
+      asked, notAsked: !asked, ask: set({ asked: true }),
+      doneWhere: isDelHome ? 'Delivery to Downtown Dubai' : 'Pickup at the yard in Al Quoz',
+      updTitle: isDelHome ? 'Get delivery updates' : 'Get pickup updates',
+      updSub: isDelHome ? 'We’ll tell you when your car is on its way.' : 'We’ll tell you when your car is ready to collect.',
+      isDelHome, pickHomeDel: set({ delivery: 'home' }), pickSelf: set({ delivery: 'pickup' }),
+      homeBd: isDelHome ? '#043227' : '#E0E4E7', homeDot: isDelHome ? 'block' : 'none',
+      pickBd: isDelHome ? '#E0E4E7' : '#043227', pickDot: isDelHome ? 'none' : 'block',
+      slots, slotTitle: isDelHome ? 'Delivery time' : 'Pickup time',
+      footNote: isDelHome ? 'incl. AED\u00A0130 delivery + AED\u00A050 fee' : 'incl. AED\u00A050 fee · self-pickup',
+      delName: isDelHome ? 'Home delivery and return' : 'Self-pickup',
+      slotLine: (isDelHome ? 'Delivery today, ' : 'Pickup today, ') + slot,
+      cancelLine: 'Cancel free up to 4 hours before ' + (isDelHome ? 'delivery.' : 'pickup.'),
+      docs, docsNote, pickResident: set({ renter: 'resident' }), pickTourist: set({ renter: 'tourist' }),
+      resBg: renter === 'resident' ? '#FFFFFF' : 'transparent', tourBg: renter === 'tourist' ? '#FFFFFF' : 'transparent',
+      pickApple: set({ method: 'apple' }), pickCard: set({ method: 'card' }), pickBank: set({ method: 'bank' }),
+      appleBd: method === 'apple' ? '#043227' : '#E0E4E7', appleDot: method === 'apple' ? 'block' : 'none',
+      cardBd: method === 'card' ? '#043227' : '#E0E4E7', cardDot: method === 'card' ? 'block' : 'none',
+      bankBd: method === 'bank' ? '#043227' : '#E0E4E7', bankDot: method === 'bank' ? 'block' : 'none',
+      isBank: method === 'bank',
+      payCta: method === 'apple' ? 'Pay ' + aed(today) + ' with Apple Pay' : method === 'card' ? 'Pay ' + aed(today) + ' by card' : 'Continue to your bank',
+      doneLine: 'Your Mitsubishi Attrage 2025 ' + (isDelHome ? 'arrives today, ' : 'is ready for pickup today, ') + slot + '.',
+      docsShort: renter === 'resident' ? 'Emirates ID and UAE driving licence' : 'Passport, entry stamp and driving licence',
+      notifOn: !!s.notif, notifOff: !s.notif, turnOn: set({ notif: true }),
+      share: set({ shared: true }), shareLabel: s.shared ? 'Invite link copied' : 'Share invite',
+      restart: set({ screen: 'home', asked: false, delivery: 'home', slot: '16:00 to 18:00', method: 'apple', renter: 'resident', notif: false, shared: false, sort: 'rec', range: 'any', refFrom: 'home' }),
+      delivery, fee, today, slot, method, renter,
+      todayLabel: aed(today), feeLabel: aed(fee),
+    };
+  }
+}
+
+  var phone = document.getElementById('phone');
+  var tpl = document.getElementById('proto').content;
+  var IMAGES = /*__IMAGES__*/{};   // filled only in the one-file build, where pictures are inlined
+  var HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
+
+  function lookup(path, scope) {
+    if (!path) return undefined;
+    return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, scope);
+  }
+  function fill(text, scope) {
+    return text.replace(HOLE, function (_, path) { var v = lookup(path, scope); return v == null ? '' : String(v); });
+  }
+  function only(text) {
+    var m = /^\s*\{\{\s*([\w.]+)\s*\}\}\s*$/.exec(text || '');
+    return m ? m[1] : null;
+  }
+
+  // Turns the template into DOM for the current values.
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName, i, kids = node.childNodes;
+    if (tag === 'sc-if') {
+      if (lookup(only(node.getAttribute('value')), scope)) for (i = 0; i < kids.length; i++) build(kids[i], scope, out);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var list = lookup(only(node.getAttribute('list')), scope) || [];
+      var as = node.getAttribute('as');
+      list.forEach(function (item) {
+        var inner = Object.create(scope);
+        inner[as] = item;
+        for (var j = 0; j < kids.length; j++) build(kids[j], inner, out);
+      });
+      return;
+    }
+    var el = node.cloneNode(false);
+    if (tag === 'img' && IMAGES[node.getAttribute('src')]) el.setAttribute('src', IMAGES[node.getAttribute('src')]);
+    Array.prototype.slice.call(node.attributes).forEach(function (a) {
+      if (a.name === 'onclick') {
+        el.removeAttribute('onclick');
+        var fn = lookup(only(a.value), scope);
+        if (typeof fn === 'function') el.__click = fn;
+      } else if (a.value.indexOf('{{') !== -1) {
+        el.setAttribute(a.name, fill(a.value, scope));
+      }
+    });
+    for (i = 0; i < kids.length; i++) build(kids[i], scope, el);
+    out.appendChild(el);
+  }
+
+  // Makes the live tree match a freshly built one, keeping scroll, focus and images in place.
+  function morph(a, b) {
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    Array.prototype.slice.call(a.attributes).forEach(function (at) { if (!b.hasAttribute(at.name)) a.removeAttribute(at.name); });
+    Array.prototype.slice.call(b.attributes).forEach(function (at) { if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); });
+    a.__click = b.__click;
+    var ac = Array.prototype.slice.call(a.childNodes), bc = Array.prototype.slice.call(b.childNodes);
+    for (var i = 0; i < Math.max(ac.length, bc.length); i++) {
+      var x = ac[i], y = bc[i];
+      if (!y) a.removeChild(x);
+      else if (!x) a.appendChild(y);
+      else if (x.nodeType === y.nodeType && x.nodeName === y.nodeName) morph(x, y);
+      else a.replaceChild(y, x);
+    }
+  }
+
+  function startFromHash() {
+    var h = (location.hash || '').slice(1);
+    return ORDER.indexOf(h) !== -1 ? h : null;
+  }
+
+  var comp = new Component({ start: startFromHash() || 'home' });
+  var shown = null, enter = 'enter-fwd', popping = false;
+  function current() { return comp.state.screen != null ? comp.state.screen : comp.props.start; }
+
+  function update(c, patch) {
+    var prev = current();
+    c.state = Object.assign({}, c.state, patch);
+    var next = current();
+    if (next !== prev) {
+      enter = ORDER.indexOf(next) >= ORDER.indexOf(prev) ? 'enter-fwd' : 'enter-back';
+      if (!popping) { try { history.pushState({ screen: next }, '', '#' + next); } catch (e) { /* fine without history */ } }
+    }
+    render();
+  }
+
+  function render() {
+    var vals = comp.renderVals();
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < tpl.childNodes.length; i++) build(tpl.childNodes[i], vals, frag);
+    var root = frag.firstElementChild;
+    root.style.width = '100%';
+    root.style.height = '100%';
+    var now = current(), live = phone.firstElementChild;
+    if (live && shown === now) {
+      morph(live, root);
+    } else {
+      if (shown !== null && root.firstElementChild) root.firstElementChild.classList.add(enter);
+      while (phone.firstChild) phone.removeChild(phone.firstChild);
+      phone.appendChild(root);
+    }
+    shown = now;
+    var n = NOTES[now];
+    document.getElementById('note-title').textContent = (ORDER.indexOf(now) + 1) + ' · ' + n.title;
+    document.getElementById('note-text').textContent = n.text;
+    document.getElementById('note-tag').textContent = n.tag;
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) {
+      b.setAttribute('aria-current', String(b.getAttribute('data-screen') === now));
+    });
+  }
+
+  // One listener for every tap inside the prototype.
+  phone.addEventListener('click', function (e) {
+    for (var n = e.target; n && n !== phone; n = n.parentNode) {
+      if (typeof n.__click === 'function') { n.__click(e); return; }
+    }
+  });
+  window.addEventListener('popstate', function () {
+    popping = true;
+    comp.setState({ screen: startFromHash() || 'home' });
+    popping = false;
+  });
+
+  // Notes panel: the list of screens, restart, and the sheet on phones.
+  var html = document.documentElement, strip = document.getElementById('strip'), steps = document.getElementById('steps');
+  function setAbout(open) {
+    html.classList.toggle('about-open', open);
+    strip.setAttribute('aria-expanded', String(open));
+  }
+  ORDER.forEach(function (id, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'step';
+    b.setAttribute('data-screen', id);
+    b.setAttribute('aria-label', 'Screen ' + (i + 1) + ': ' + NOTES[id].title);
+    b.title = NOTES[id].title;
+    b.textContent = String(i + 1);
+    b.addEventListener('click', function () { comp.setState({ screen: id }); setAbout(false); });
+    steps.appendChild(b);
+  });
+  function restart() { comp.renderVals().restart(); setAbout(false); }
+  document.getElementById('restart').addEventListener('click', restart);
+  document.getElementById('restart-sheet').addEventListener('click', restart);
+  document.getElementById('open').addEventListener('click', function () { setAbout(false); });
+  strip.addEventListener('click', function () { setAbout(!html.classList.contains('about-open')); });
+
+  // Sizing: a framed phone on wide screens, edge to edge on phones.
+  var device = document.getElementById('device'), frame = document.getElementById('frame');
+  var narrow = window.matchMedia('(max-width: 760px)');
+  function fit() {
+    var s;
+    if (narrow.matches) {
+      device.style.width = '';
+      device.style.height = '';
+      if (!device.clientWidth || !device.clientHeight) return;
+      s = device.clientWidth / 390;
+      frame.style.width = '390px';
+      frame.style.height = (device.clientHeight / s) + 'px';
+    } else {
+      s = Math.max(0.5, Math.min(1, (window.innerHeight - 100) / 864));
+      frame.style.width = '410px';
+      frame.style.height = '864px';
+      device.style.width = (410 * s) + 'px';
+      device.style.height = (864 * s) + 'px';
+    }
+    frame.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (narrow.addEventListener) narrow.addEventListener('change', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector('.stage'));
+
+  if (narrow.matches && !startFromHash()) setAbout(true);
+  render();
+  fit();
+})();
+</script>
+</body>
+</html>
