@@ -54,8 +54,6 @@ button:focus-visible { outline: 2px solid var(--text-green); outline-offset: 2px
 .eyebrow { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-green); }
 h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
 .lead { margin: 0; font-size: 16px; line-height: 1.5; color: var(--body); }
-.byline { margin: 0; font-size: 14px; color: var(--grey); }
-.notice { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--mint-surface); color: #173F31; font-size: 13.5px; line-height: 1.45; }
 .actions { display: none; gap: 10px; }
 .btn { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid #CBD2D6; background: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-primary { flex: 1; background: var(--green); border-color: var(--green); color: var(--mint); }
@@ -63,13 +61,11 @@ h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spa
 .note-kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
 .note-title { margin: 0; font-size: 17px; font-weight: 600; }
 .note-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--body); }
-.note-tag { align-self: flex-start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: var(--mint-surface); color: var(--text-green); font-size: 12px; font-weight: 600; }
 .jump { display: flex; flex-direction: column; gap: 8px; }
 .jump-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey); }
 .steps { display: flex; flex-wrap: wrap; gap: 6px; }
 .step { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #CBD2D6; border-radius: 50%; background: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer; }
 .step[aria-current="true"] { background: var(--green); border-color: var(--green); color: var(--mint); }
-.foot { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--grey); }
 
 .stage { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .device { position: relative; flex-shrink: 0; }
@@ -134,8 +130,6 @@ h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spa
       <p class="eyebrow">Concept prototype</p>
       <h1>A clearer booking flow for the Swapp app</h1>
       <p class="lead">One price from the first card to payment, a checkout that opens on a valid slot, and three ideas for growth: pay by bank, a referral ladder and AI search.</p>
-      <p class="byline">By Mohsin Hafeez, Product Manager</p>
-      <p class="notice"><b>Unofficial concept.</b> Not built by or affiliated with Swapp. Nothing here takes a booking or a payment.</p>
       <div class="actions">
         <button class="btn btn-primary" id="open" type="button">Open the prototype</button>
         <button class="btn" id="restart-sheet" type="button">Restart</button>
@@ -144,13 +138,11 @@ h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spa
         <p class="note-kicker">On this screen</p>
         <h2 class="note-title" id="note-title"></h2>
         <p class="note-text" id="note-text"></p>
-        <span class="note-tag" id="note-tag"></span>
       </section>
       <div class="jump">
         <p class="jump-label" id="jump-label">Jump to a screen</p>
         <nav class="steps" id="steps" aria-labelledby="jump-label"></nav>
       </div>
-      <p class="foot">Cars, prices and terms are as shown in the Swapp iOS app, version 1.0.24, on 21 Dec 2026. Fix and recommendation numbers refer to the audit this prototype accompanies. One car is wired through the flow, and a few buttons are placeholders.</p>
     </aside>
     <main class="stage">
       <div class="device" id="device"><div class="frame" id="frame"><div class="screen" id="phone"></div></div></div>
@@ -638,21 +630,21 @@ On
 
   var ORDER = ['home', 'ask', 'car', 'checkout', 'review', 'pay', 'done', 'refer'];
   var NOTES = {
-    home: { title: 'Home', tag: 'Audit fixes 1, 6 and 7',
+    home: { title: 'Home',
       text: 'Every card says what the first month costs and what the rental renews at, so the first price a customer sees is the one that holds through to payment. Sort and price chips narrow the list in one tap, and the banner makes room for a referral offer.' },
-    ask: { title: 'Find my car', tag: 'Recommendation 3 · AI search',
+    ask: { title: 'Find my car',
       text: 'The customer describes the trip in their own words and gets one car with the all-in price: the first payment, the renewal and the next open delivery slot. One example is wired here.' },
-    car: { title: 'Car details', tag: 'Audit fixes 3 and 4',
+    car: { title: 'Car details',
       text: 'One price card holds the first month, the renewal, the service fee and both delivery prices, and the footer leads with what is paid today. The documents a renter needs are named before they commit. The service fee is assumed to be charged once.' },
-    checkout: { title: 'Delivery', tag: 'Audit fix 2',
+    checkout: { title: 'Delivery',
       text: 'The earliest open slot is already picked and a full slot cannot be chosen, so the step never opens on an error. Delivery stays the default with its price beside free self-pickup; switch and the total follows. Add-ons fold into one Extras row, to be tested against add-on sales.' },
-    review: { title: 'Review', tag: 'Audit fixes 3 and 4',
+    review: { title: 'Review',
       text: 'One total for today, then the renewal price and its date. Documents are listed by renter type, and the terms read in the order they apply: free cancellation up to 4 hours before delivery, then a non-refundable first month.' },
-    pay: { title: 'Payment', tag: 'Audit fix 1 · Recommendation 1',
+    pay: { title: 'Payment',
       text: 'The amount reads as today\u2019s payment, followed by the 30-day renewal, so it cannot be mistaken for a monthly price. Pay by bank sits beside Apple Pay and card: one approval in the customer\u2019s bank app, renewals from the same account and refunds back to it.' },
-    done: { title: 'Confirmed', tag: 'Audit fix 5 · Recommendation 2',
+    done: { title: 'Confirmed',
       text: 'Notifications are requested after the booking and tied to delivery updates, where the reason is clear. The next step, uploading documents, is spelled out, and the referral offer appears once the customer has booked.' },
-    refer: { title: 'Invite friends', tag: 'Recommendation 2 · Referral',
+    refer: { title: 'Invite friends',
       text: 'A referral ladder that pays on completed rentals: credit starts when the friend\u2019s car is delivered and grows as they keep renting, always off the referrer\u2019s next renewal. The amounts are starting values to test.' }
   };
 
@@ -850,7 +842,6 @@ class Component extends DCLogic {
     var n = NOTES[now];
     document.getElementById('note-title').textContent = (ORDER.indexOf(now) + 1) + ' · ' + n.title;
     document.getElementById('note-text').textContent = n.text;
-    document.getElementById('note-tag').textContent = n.tag;
     Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) {
       b.setAttribute('aria-current', String(b.getAttribute('data-screen') === now));
     });
